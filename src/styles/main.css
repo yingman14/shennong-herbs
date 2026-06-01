@@ -1,0 +1,192 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== 全局样式 ===== */
+:root {
+  --color-vermilion: #C23531;
+  --color-vermilion-light: #D9544F;
+  --color-bamboo: #5B8C5A;
+  --color-bamboo-light: #7BA87A;
+  --color-rice: #F5F0E8;
+  --color-rice-light: #FAF7F2;
+  --color-gold: #B8963E;
+  --color-gold-light: #D4B96A;
+  --color-ink: #2C2416;
+  --color-ink-light: #5C5240;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif;
+  color: var(--color-ink);
+  background-color: var(--color-rice);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== 标题字体 ===== */
+.font-serif {
+  font-family: 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', serif;
+}
+
+/* ===== Element Plus 主题覆盖 ===== */
+.el-menu--horizontal {
+  border-bottom: none !important;
+}
+
+.el-card {
+  border-radius: 12px !important;
+  border: 1px solid #E8E0D0 !important;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.el-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 40px rgba(44, 36, 22, 0.12) !important;
+}
+
+.el-button--primary {
+  --el-button-bg-color: var(--color-vermilion);
+  --el-button-border-color: var(--color-vermilion);
+  --el-button-hover-bg-color: var(--color-vermilion-light);
+  --el-button-hover-border-color: var(--color-vermilion-light);
+}
+
+.el-timeline-item__node {
+  background-color: var(--color-bamboo) !important;
+}
+
+.el-backtop {
+  background-color: var(--color-bamboo) !important;
+  color: white !important;
+  box-shadow: 0 4px 12px rgba(91, 140, 90, 0.3) !important;
+}
+
+/* ===== 自定义滚动条 ===== */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-rice);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-bamboo-light);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-bamboo);
+}
+
+/* ===== 页面通用样式 ===== */
+.page-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.page-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.page-subtitle {
+  font-size: 1.1rem;
+  color: var(--color-ink-light);
+  text-align: center;
+  margin-bottom: 40px;
+  letter-spacing: 2px;
+}
+
+/* 古籍纹理背景 */
+.ancient-paper {
+  background-color: var(--color-rice-light);
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(184, 150, 62, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(184, 150, 62, 0.04) 0%, transparent 50%);
+  border: 1px solid #E8E0D0;
+  border-radius: 12px;
+}
+
+/* 分隔装饰 */
+.divider-herb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 40px 0;
+}
+
+.divider-herb::before,
+.divider-herb::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--color-gold), transparent);
+}
+
+.divider-herb .icon {
+  color: var(--color-gold);
+  font-size: 1.5rem;
+}
+
+/* 渐变按钮 */
+.btn-herb {
+  background: linear-gradient(135deg, var(--color-vermilion), #A0522D);
+  color: white;
+  border: none;
+  padding: 12px 32px;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 1px;
+}
+
+.btn-herb:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(194, 53, 49, 0.3);
+}
+
+/* 水墨印章效果 */
+.stamp-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border: 3px solid var(--color-vermilion);
+  border-radius: 50%;
+  color: var(--color-vermilion);
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 900;
+  font-size: 1.2rem;
+  transform: rotate(-15deg);
+  opacity: 0.85;
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+  .page-title {
+    font-size: 1.8rem;
+  }
+  .page-subtitle {
+    font-size: 0.95rem;
+  }
+  .page-container {
+    padding: 24px 16px;
+  }
+}
